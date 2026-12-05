@@ -35,18 +35,17 @@ Some answers come from what **you** built, and some from the full FinnacleDesk y
 
 For each question, write two or three sentences in your own words, with one real number or file name from your build.
 
-1. We divided the system into smaller compnents so each part has a clear responsbility and also making it easier to maintain, debug and improve without adding unncessary complexity.
+1.
 
-2. We do not blindly trust the AI, we verify its answer against the actual search results, check the rule ID and remove any rule ID that was not found in our data
+2. We do not fully trust the AI, we verify its answer with the actual search results, check the rule ID and remove any rule ID that was not found in our data
 
-3. The agent cannot directly approve claims or choose an emplyee ID, and we enforce this through restrcted tools, validation checks, call limits and mandatory manager approval
-
+3. 
 4. We retry the API call up to three times with incrasing wait times, and if it still fails, we show a proper apology instead of crashing the application.
 
-5. We send only made up or synthetic data to the model, keep API keys safely in the .env file and never take the employees identity directly from the users message.
+5. 
 
 6. We use structurd data and search based retrieval to find relevant company rules, along with validation and decision logic to make sure the agent follows the correct workflow
 
 7. We track token usage, response time and API cost through LangSmith, and Module 3b may require multiple AI calls because it performs separate reaso\ning and verifcation steps
 
-8. We built the project module by module, used Git to track our progess, Kiro to assist with development, and tested its suggstions before deciding what to implement
+8. 
