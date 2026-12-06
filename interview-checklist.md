@@ -35,11 +35,15 @@ Some answers come from what **you** built, and some from the full FinnacleDesk y
 
 For each question, write two or three sentences in your own words, with one real number or file name from your build.
 
-1. We divided the system into smaller components so that each part has a clear responsbility, and making it easier to maintain. we also debug and improve without adding unncessary complexity
+1. We divided the system into smaller components so that each part has a clear responsbility, and making it easier to maintain. we also debug and improve without adding unncessary complexity --1a
+
+1. We have divided the project into diffrent parts, where the chat page takes the users message, the server handle it, and the AI agent uses tools like handbook search to find the right information. This makes the system easier to mnage and understand -- 1b
 
 2. We do not fully trust the AI, we verify its answer with the actual search results, check the rule ID and remove any rule ID that was not found in our data
 
-3. The agent cannot directly approve claims or choose an employee ID, and we enforce this through restrcted tools, validation checks, call limits and mandatry manager approval.
+3. The agent cannot directly approve claims or choose an employee ID, and we enforce this through restrcted tools, validation checks, call limits and mandatry manager approval --3a
+
+3. The agent cannot access another employes claims or decide whose data to fetch because it automatcally gets the employes identity from the system. We have also added restrctions and manager approval so the AI cannot make sensitive decsions on its own. --3b
 
 4. We retry the API call up to three times with incrasing wait times, and if it still fails, we show a proper apology instead of crashing the application.
 
@@ -47,6 +51,10 @@ For each question, write two or three sentences in your own words, with one real
 
 6. We use structurd data and search based retrieval to find relevant company rules, along with validation and decision logic to make sure the agent follows the correct workflow
 
+6. We use vector search to find relvant finance rules based on the meaning of the users question, rather than just matching exact word. We also filter employe claims using their ID from the system and sort them by date so the latest claim appars first --3b
+
 7. We track token usage, response time and API cost through LangSmith, and Module 3b may require multiple AI calls because it performs separate reaso\ning and verifcation steps
 
 8. We built the project modulewise , used Git to track our progress, Kiro to assist with develpment, and tested its suggstions before deciding what to implement
+
+8. I worked on building FinacleDesk module by module, adding feature like handbook search, employee claim retrieval and AI agent functonality. I used Kiro to help with devlopment, Git to track changes, and tested everythng to make sure it worked correctly.
