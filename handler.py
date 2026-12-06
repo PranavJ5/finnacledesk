@@ -222,8 +222,14 @@ def handle(message: dict, asker: dict) -> dict:
                     "title": "AI call failed after 3 retries",
                     "detail": "Connection issue"
                 }
-            ]
-            # Note: usage field omitted on error
+            ],
+            "usage": {
+                "ai_calls": 0,
+                "input_tokens": 0,
+                "output_tokens": 0,
+                "total_tokens": 0,
+                "seconds": 0
+            }
         }
     except Exception as e:
         # Unexpected error
@@ -236,6 +242,12 @@ def handle(message: dict, asker: dict) -> dict:
                     "title": "Internal error",
                     "detail": "Unexpected issue occurred"
                 }
-            ]
-            # Note: usage field omitted on error
+            ],
+            "usage": {
+                "ai_calls": 0,
+                "input_tokens": 0,
+                "output_tokens": 0,
+                "total_tokens": 0,
+                "seconds": 0
+            }
         }
