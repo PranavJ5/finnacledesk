@@ -40,21 +40,33 @@ For each question, write two or three sentences in your own words, with one real
 1. We have divided the project into diffrent parts, where the chat page takes the users message, the server handle it, and the AI agent uses tools like handbook search to find the right information. This makes the system easier to mnage and understand -- 1b
 
 2. We do not fully trust the AI, we verify its answer with the actual search results, check the rule ID and remove any rule ID that was not found in our data
+3. 
 
-3. The agent cannot directly approve claims or choose an employee ID, and we enforce this through restrcted tools, validation checks, call limits and mandatry manager approval --3a
+Module 3a: The agent cannot call the get_claims tool without an employe ID. This is enforced by the tool schema itself the employee_id parameter is required, so the model cannot invoke the tool without it.
 
-3. The agent cannot access another employes claims or decide whose data to fetch because it automatcally gets the employes identity from the system. We have also added restrctions and manager approval so the AI cannot make sensitive decsions on its own. --3b
+Module 3b: The agent canot answer questions about claims. This is enforced by checking the users question before any AI call, if it matches claim patterns (regex for "claim", "expense", "EXP"), the system refuses immediately with a canned msg, never sending the question to the model.
+
+Module 4: The agent cannot decide whether a claim is approvd, refused, or sended to a manager. This is enforced by implementing the decsion logic in pure Python code (decide_claim() in claim_rules.py), which the AI never sees or controls. The model only reads the receipt, code makes the decision.
 
 4. We retry the API call up to three times with incrasing wait times, and if it still fails, we show a proper apology instead of crashing the application.
 
 5. We send only made up or synthetic data to the model, keep API keys safely in the .env file and never take the employes identity directly from the users message
 
-6. We use structurd data and search based retrieval to find relevant company rules, along with validation and decision logic to make sure the agent follows the correct workflow
+6.
+Module 2: The handbook index uses a dict mapping keywords to passage IDs. This allows O(1) lookup of relvant passages when searching for policy rules, making the retrival fast even with many policis.
 
-6. We use vector search to find relvant finance rules based on the meaning of the users question, rather than just matching exact word. We also filter employe claims using their ID from the system and sort them by date so the latest claim appars first --3b
+Module 3b: Duplicate detection uses a set of (normalized_vendor, expense_date) tuples built once from earlier claims. Normalzation (lowercase, collapsed spaces) ensures "CAFE AROMA" matches "Cafe Aroma". Set membershp check is O(1), so checking for duplcates is constant time regardless of how many claims an employe has filed.
 
-7. We track token usage, response time and API cost through LangSmith, and Module 3b may require multiple AI calls because it performs separate reaso\ning and verifcation steps
+Module 4: Same as 3b—the duplicate check in decide_claim() builds the set once (O(n) where n = number of earlier claims), then each lookup is O(1). This is efficient and scales well.
 
-8. We built the project modulewise , used Git to track our progress, Kiro to assist with develpment, and tested its suggstions before deciding what to implement
+7.
+Modules 1-4: Each reply shows tokens and seconds at the bottom ("1,243 tokens, 2.1 seconds"). LangSmith traces show the exact cost per call. For example, a simple policy question in Module 2 costs 0.001 dollar and takes 1-2 seconds.
 
-8. I worked on building FinacleDesk module by module, adding feature like handbook search, employee claim retrieval and AI agent functonality. I used Kiro to help with devlopment, Git to track changes, and tested everythng to make sure it worked correctly.
+Module 3b: Answerng a claims question requires two or three AI calls, one to decide if its refusable (which we skip by using regex), one to call get_claims, and one to format the answer. The eval report would show total cost $0.003-0.005 per claims question and latency of 3-5 seconds for the full round trip.
+
+8. 
+Module 1: Given the FastAPI app and CSV data; built the /api/employees endpoint
+Module 2: Given the handbook markdown; built the keyword index and /api/search endpoint
+Module 3a: Given the LangSmith setup; built the get_claims tool and agent integration
+Module 3b: Given the claims database; built the refusal check (regex before AI call)
+Module 4: Given the test suite and claim_decision.py; built decide_claim() with the three rules
