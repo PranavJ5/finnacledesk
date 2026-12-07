@@ -36,10 +36,17 @@ Some answers come from what **you** built, and some from the full FinnacleDesk y
 For each question, write two or three sentences in your own words, with one real number or file name from your build.
 
 1. We divided the system into smaller components so that each part has a clear responsbility, and making it easier to maintain. we also debug and improve without adding unncessary complexity --1a
+Module 6:
+The handler blocks bad requests before they reach the AI (like asking about someone else's claims). The agent only answers questions - it doesn't decide on receipts. The receipt flow has its own rules engine so decisions are consistent, not based on how the AI feels today.
 
 1. We have divided the project into diffrent parts, where the chat page takes the users message, the server handle it, and the AI agent uses tools like handbook search to find the right information. This makes the system easier to mnage and understand -- 1b
+Module 6:
+The project has separate parts for the UI, server, handler, AI agent and tools. Each part has its own responsibility, which makes the system easier to manage and secure. The handler blocks unauthorized requests, the agent handles questions, and the receipt flow uses fixed Python rules to make consistent decisions. I kept them separate because answering questions needs AI flexibility, while approving receipts needs strict rule checking.
 
 2. We do not fully trust the AI, we verify its answer with the actual search results, check the rule ID and remove any rule ID that was not found in our data
+Module 6:
+ I added two evaluation cases: one for a normal receipt and another to test prompt injection. All 14 eval cases passed with a 0% hallucination rate, so we know the system is behaving as expected.
+
 3. 
 
 Module 3a: The agent cannot call the get_claims tool without an employe ID. This is enforced by the tool schema itself the employee_id parameter is required, so the model cannot invoke the tool without it.
@@ -69,6 +76,9 @@ HMAC-SHA256 (cryptographic hash) - We use this for signing approval links. It's 
 Modules 1-4: Each reply shows tokens and seconds at the bottom ("1,243 tokens, 2.1 seconds"). LangSmith traces show the exact cost per call. For example, a simple policy question in Module 2 costs 0.001 dollar and takes 1-2 seconds.
 
 Module 3b: Answerng a claims question requires two or three AI calls, one to decide if its refusable (which we skip by using regex), one to call get_claims, and one to format the answer. The eval report would show total cost $0.003-0.005 per claims question and latency of 3-5 seconds for the full round trip.
+Module 6:
+According to my eval report, the total cost for 14 cases was just $0.009, around $0.0006 per answer. The median response time was 3.73 seconds, so it's quite affordable and reasonably fast.
+
 
 8. 
 Module 1: Given the FastAPI app and CSV data; built the /api/employees endpoint
@@ -83,3 +93,6 @@ I followed the G.U.I.D.E. classroom workflow:
 Discover: Asked you 6 verification questions about edge cases (you chose option A for all), wrote requirements (goal, 4 functional requirements, 3 guardrails with enforcement details), wrote the execution plan
 Build: Wrote a code generation plan with checkboxes, implemented the functions step by step, ran tests
 Deploy: Verified all tests passed, checked for leaked keys, committed clean
+
+Module 6:
+I added two test cases in scenarios.yaml—one for a normal receipt and one for a receipt containing a hidden instruction. I followed the existing format with Kiro's help, ran the tests successfully, and committed the changes as Module 6-evals in CI.
