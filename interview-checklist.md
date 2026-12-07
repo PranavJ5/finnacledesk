@@ -48,6 +48,9 @@ Module 3b: The agent canot answer questions about claims. This is enforced by ch
 
 Module 4: The agent cannot decide whether a claim is approvd, refused, or sended to a manager. This is enforced by implementing the decsion logic in pure Python code (decide_claim() in claim_rules.py), which the AI never sees or controls. The model only reads the receipt, code makes the decision.
 
+Module 5:
+The agent isn't involved in manager decisions at all—this is a human-only process. The manager clicks a link, sees a confirm page, and presses a button.
+
 4. We retry the API call up to three times with incrasing wait times, and if it still fails, we show a proper apology instead of crashing the application.
 
 5. We send only made up or synthetic data to the model, keep API keys safely in the .env file and never take the employes identity directly from the users message
@@ -58,6 +61,9 @@ Module 2: The handbook index uses a dict mapping keywords to passage IDs. This a
 Module 3b: Duplicate detection uses a set of (normalized_vendor, expense_date) tuples built once from earlier claims. Normalzation (lowercase, collapsed spaces) ensures "CAFE AROMA" matches "Cafe Aroma". Set membershp check is O(1), so checking for duplcates is constant time regardless of how many claims an employe has filed.
 
 Module 4: Same as 3b—the duplicate check in decide_claim() builds the set once (O(n) where n = number of earlier claims), then each lookup is O(1). This is efficient and scales well.
+Module 5:
+HMAC-SHA256 (cryptographic hash) - We use this for signing approval links. It's a keyed hash function, meaning you need the secret key to create or verify a signature. Without the key, an attacker can't forge a valid link or modify an existing one (like changing "approve" to "reject"). We chose HMAC-SHA256 because it's standard, secure, and Python's hmac module makes it easy to use safely.
+
 
 7.
 Modules 1-4: Each reply shows tokens and seconds at the bottom ("1,243 tokens, 2.1 seconds"). LangSmith traces show the exact cost per call. For example, a simple policy question in Module 2 costs 0.001 dollar and takes 1-2 seconds.
@@ -70,3 +76,10 @@ Module 2: Given the handbook markdown; built the keyword index and /api/search e
 Module 3a: Given the LangSmith setup; built the get_claims tool and agent integration
 Module 3b: Given the claims database; built the refusal check (regex before AI call)
 Module 4: Given the test suite and claim_decision.py; built decide_claim() with the three rules
+Module 5: How I worked:
+
+I followed the G.U.I.D.E. classroom workflow:
+
+Discover: Asked you 6 verification questions about edge cases (you chose option A for all), wrote requirements (goal, 4 functional requirements, 3 guardrails with enforcement details), wrote the execution plan
+Build: Wrote a code generation plan with checkboxes, implemented the functions step by step, ran tests
+Deploy: Verified all tests passed, checked for leaked keys, committed clean
