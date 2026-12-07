@@ -108,5 +108,5 @@ Follow the classroom G.U.I.D.E. workflow in `.kiro/steering/`. Before you write 
 
 ## Finish, 2026-12-07T08:51:06Z
 **Student said:** "Please make sure guide-docs/guide-state.md and audit.md are up to date. Then run git add -A and check the staged files for keys with this one command, which prints file names only: git grep --cached -lE "AIza[0-9A-Za-z_-]{30}|lsv2_[a-z]{2}_". Never open or search .env. If the command lists no files, show me the staged files, then commit with the message "Module 6: evals in CI"."
-**Done:** Updating guide-state.md and audit.md, staging files, checking for keys.
-**Decision:** Will commit if key check passes.
+**Done:** Updated guide-state.md and audit.md. Staged files: evals/scenarios.yaml and all guide-docs. Key check found no files (correct). Committed fd80cc4 "Module 6: evals in CI".
+**Decision:** Module 6 complete.
